@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { LifestyleCheckResult } from "@/models";
-import { LIFESTYLE_AREAS } from "@/lib/constants";
+import { AREAS } from "@/content/lifestyle";
 import { Badge, EmptyState, Notice, Pagination, PageHeader, Table, buttonClass } from "@/components/admin/ui";
 import { fmtDateTime } from "@/components/admin/format";
 import { ActionButton } from "@/components/admin/actions";
@@ -45,7 +45,7 @@ export default async function LifestyleResultsPage({ searchParams }: { searchPar
     <>
       <PageHeader
         title="Lifestyle Check results"
-        description={`${total} submission${total === 1 ? "" : "s"}. Percentages are self-reported balance per area (higher is steadier).`}
+        description={`${total} submission${total === 1 ? "" : "s"}. Scores are out of 100 per area (higher is steadier). The CSV export has every answer.`}
         actions={
           <a href="/api/admin/lifestyle/export" className={buttonClass.secondary} download>
             Export CSV
@@ -75,29 +75,37 @@ export default async function LifestyleResultsPage({ searchParams }: { searchPar
           <thead>
             <tr>
               <th>Submitted (IST)</th>
-              <th>Overall</th>
-              {LIFESTYLE_AREAS.map((a) => (
-                <th key={a} className="capitalize">
-                  {a}
-                </th>
+              <th>Score</th>
+              {AREAS.map((a) => (
+                <th key={a}>{a}</th>
               ))}
+              <th>Focus</th>
               <th>Contact</th>
               <th>Follow-up</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => {
-              const scores = (r.scorePercentages ?? {}) as Record<string, number | undefined>;
+              const scores = (r.areaScores ?? {}) as Record<string, number | undefined>;
               return (
                 <tr key={r._id.toString()}>
                   <td className="whitespace-nowrap">{fmtDateTime(r.createdAt)}</td>
-                  <td className="font-bold tabular-nums">{r.overallPercentage ?? "—"}%</td>
-                  {LIFESTYLE_AREAS.map((a) => (
+                  <td className="whitespace-nowrap font-bold tabular-nums">
+                    {r.overallPercentage ?? "—"}
+                    {r.grade && <span className="ml-1.5 font-normal text-ink/60">{r.grade}</span>}
+                  </td>
+                  {AREAS.map((a) => (
                     <td key={a} className={`tabular-nums ${(scores[a] ?? 100) < 40 ? "font-bold text-clay" : ""}`}>
                       {scores[a] ?? "—"}
                     </td>
                   ))}
                   <td>
+                    {r.focus ?? "—"}
+                    {r.symptoms && r.symptoms.length > 0 && <span className="block text-ink/60">{r.symptoms.length} symptoms</span>}
+                  </td>
+                  <td>
+                    {r.name && <span className="block">{r.name}</span>}
+                    {r.phone && <span className="block tabular-nums">{r.phone}</span>}
                     {r.contactEmail ? (
                       <a href={`mailto:${r.contactEmail}`} className="text-nordic underline decoration-keppel underline-offset-4">
                         {r.contactEmail}

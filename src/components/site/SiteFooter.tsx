@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/Logo";
 import { AirLines } from "@/components/brand/AirLines";
@@ -9,7 +10,7 @@ export function SiteFooter() {
   return (
     <footer className="on-dark relative overflow-hidden bg-nordic text-cream">
       <AirLines className="absolute -right-[8%] -top-1/3 h-[120%] w-[45%] opacity-[0.06]" tone="keppel" />
-      <div className="relative mx-auto max-w-[88rem] px-5 pb-10 pt-20 sm:px-8">
+      <div className="relative mx-auto max-w-[88rem] px-5 pb-28 pt-20 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <Link href="/" aria-label="Swetāranya Ayurvedaśram — home" className="inline-block h-28 w-28 overflow-hidden rounded-pill bg-logo-ground">
@@ -63,7 +64,13 @@ export function SiteFooter() {
 
         <div className="mt-16 border-t border-cream/15 pt-6 text-[0.82rem] leading-relaxed text-cream/60 lg:flex lg:justify-between lg:gap-12">
           <p className="max-w-3xl">{MEDICAL_DISCLAIMER}</p>
-          <p className="mt-4 shrink-0 lg:mt-0">© {year} Swetaranya</p>
+          <div className="mt-4 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 lg:mt-0 lg:flex-col lg:items-end">
+            <p>© {year} Swetaranya</p>
+            <p className="flex items-center gap-2">
+              Developed by
+              <Image src="/pixlverse-wordmark.png" alt="Pixlverse" width={1520} height={420} className="h-[1.35rem] w-auto opacity-85" />
+            </p>
+          </div>
         </div>
       </div>
     </footer>

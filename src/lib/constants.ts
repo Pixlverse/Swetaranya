@@ -7,7 +7,7 @@ export const PHYSICIAN_SHORT = "Dr. Thrivikraman";
 
 /** Shown with every Lifestyle Check screen and result (CLAUDE.md §6). */
 export const LIFESTYLE_CHECK_DISCLAIMER =
-  "The Lifestyle Check is a self-awareness tool to help you notice patterns in your daily life. It is not a medical diagnosis, and it does not replace a consultation with a qualified physician.";
+  "This check is a starting point for reflection, not a diagnosis or medical advice. If you have a medical condition, are pregnant, or take regular medication, please speak with a qualified physician before changing your routine.";
 
 /** The short note under the Lifestyle Check teaser on Home, in the client's own words (Content/Home page.docx). */
 export const LIFESTYLE_CHECK_TEASER_NOTE = "A starting point for understanding your habits. It is not a medical diagnosis.";
@@ -35,18 +35,6 @@ export const JOURNAL_CATEGORY_SLUGS = JOURNAL_CATEGORIES.map((c) => c.slug) as [
 ];
 export const journalCategoryLabel = (slug: string) =>
   JOURNAL_CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
-
-export const LIFESTYLE_AREAS = [
-  "sleep",
-  "food",
-  "digestion",
-  "movement",
-  "stress",
-  "routine",
-  "rest",
-  "energy",
-] as const;
-export type LifestyleArea = (typeof LIFESTYLE_AREAS)[number];
 
 export const ENQUIRY_STATUSES = ["new", "contacted", "consultation_booked", "closed"] as const;
 export const ENQUIRY_TYPES = [
