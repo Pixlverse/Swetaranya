@@ -15,15 +15,15 @@ type NavLink = { href: string; label: string; note?: string };
 
 /** Treatments are grouped by medical speciality, never by package. */
 const SPECIALITIES: NavLink[] = [
-  { href: "/treatments#conditions", label: "Orthopaedics", note: "Spine problems, Arthritis" },
-  { href: "/treatments#conditions", label: "Neurology", note: "Paralysis & stroke, Parkinson's disease" },
-  { href: "/treatments#conditions", label: "Dermatology", note: "Psoriasis, Skin diseases, Allergies" },
-  { href: "/treatments#conditions", label: "Gastroenterology", note: "Gut disorders" },
-  { href: "/treatments#conditions", label: "Lifestyle Diseases", note: "Diabetes, Weight loss" },
-  { href: "/treatments#conditions", label: "Gynaecology", note: "Female infertility, PCOS & PCOD" },
-  { href: "/treatments#conditions", label: "Mental Health", note: "Stress, Mental health" },
+  { href: "/treatments/joint-spine-disorders", label: "Orthopaedics", note: "Spine problems, Arthritis" },
+  { href: "/treatments/neurological-disorders", label: "Neurology", note: "Paralysis & stroke, Parkinson's disease" },
+  { href: "/treatments/skin-disorders", label: "Dermatology", note: "Psoriasis, Skin diseases, Allergies" },
+  { href: "/treatments/digestive-disorders", label: "Gastroenterology", note: "Gut disorders" },
+  { href: "/treatments/lifestyle-metabolic-disorders", label: "Lifestyle Diseases", note: "Diabetes, Weight loss" },
+  { href: "/treatments/gynaecological-disorders", label: "Gynaecology", note: "Female infertility, PCOS & PCOD" },
+  { href: "/treatments/mental-health", label: "Mental Health", note: "Stress, Mental health" },
 ];
-const HOW_TREATMENT_WORKS: NavLink = { href: "/treatments#journey", label: "How Treatment Works", note: "From consultation to your treatment plan" };
+const HOW_TREATMENT_WORKS: NavLink = { href: "/treatments#how", label: "How Treatment Works", note: "From consultation to your treatment plan" };
 
 /** The case studies are still to be written: each slot shows its condition and a marked title and country. */
 const CASES = ["Psoriasis", "Paralysis & stroke", "Disc prolapse", "PCOS", "Parkinson's disease", "Diabetes"];

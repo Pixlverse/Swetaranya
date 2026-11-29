@@ -1,113 +1,117 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getConditions, getPageContent, getTherapies } from "@/lib/queries";
-import { PrimaryLink } from "@/components/site/Buttons";
-import { MEDICAL_DISCLAIMER } from "@/lib/constants";
-import { OrnamentPattern } from "@/components/brand/OrnamentPattern";
+import { TREATMENTS_OVERVIEW } from "@/content/specialities";
+import { TREATMENT_ICONS } from "@/content/treatments-shared";
+import { SpecialityNav } from "@/components/treatments/SpecialityNav";
+import { Dot, Rich, WRAP } from "@/components/treatments/bits";
+import { BAND, FinalBand, SectionHead, TreatmentsHero } from "@/components/treatments/SpecialityParts";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Treatments",
-  description: "The treatment journey at Swetaranya, Panchakarma and individual therapies, and the conditions guests most often come to us with.",
+  description: "The nine specialities Swetaranya treats, and how a stay works for every one of them.",
 };
 
-
-export default async function TreatmentsPage() {
-  const [conditions, therapies, c] = await Promise.all([getConditions(), getTherapies(), getPageContent("treatments")]);
-  const panchakarma = therapies.filter((t) => t.category === "panchakarma");
-  const individual = therapies.filter((t) => t.category === "individual");
-
+/** All nine specialities as cards, then how a stay works (the same for every treatment). */
+export default function TreatmentsPage() {
+  const { hero, cards, how } = TREATMENTS_OVERVIEW;
   return (
     <>
-      <section className="mx-auto max-w-[88rem] px-5 pb-10 pt-14 sm:px-8 md:pt-20">
-        <h1 className="max-w-5xl text-[clamp(2.2rem,4.43vw,3.8rem)] leading-[0.98] tracking-[-0.02em]">
-          {c.intro.heading}
-        </h1>
-        <p className="mt-8 max-w-2xl text-[1.1rem] text-ink/80 md:ml-[8%]">{c.intro.body}</p>
-      </section>
+      <SpecialityNav />
+      <TreatmentsHero hero={hero} />
 
-      <section id="journey" aria-labelledby="journey-heading" className="mx-auto max-w-[88rem] scroll-mt-32 px-5 py-16 sm:px-8 md:py-24">
-        <h2 id="journey-heading" className="text-[clamp(1.8rem,3vw,2.4rem)]">{c.journey.heading}</h2>
-        <ol className="mt-12 grid gap-0 md:auto-cols-fr md:grid-flow-col">
-          {c.journey.stages.map((j, i, all) => (
-            <li key={j.title} className="relative border-t-2 border-nordic/15 pt-6 md:pr-8">
-              <span aria-hidden className="absolute -top-[2px] left-0 h-[2px] bg-keppel" style={{ width: `${((i + 1) / all.length) * 100}%` }} />
-              <p className="text-[0.85rem] font-bold text-keppel">Stage {i + 1}</p>
-              <h3 className="mt-2 text-[1.8rem]">{j.title}</h3>
-              <p className="mt-1 font-heading italic text-terracotta">{j.term}</p>
-              <p className="mt-3 pb-10 text-ink/75">{j.body}</p>
+      {/* The nine specialities, each on a leaf-cornered card: its mark and name on a deep green plate, then what
+          it covers and the conditions it includes. */}
+      <section className="pb-[clamp(56px,7vw,104px)] pt-[clamp(32px,4vw,56px)]" aria-label="Specialities">
+        <ul className={`${WRAP} grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-5`}>
+          {cards.map((c) => (
+            <li key={c.slug} className="flex">
+              <Link
+                href={`/treatments/${c.slug}`}
+                className="group flex w-full flex-col overflow-hidden rounded-bl-[1rem] rounded-br-[2.5rem] rounded-tl-[2.5rem] rounded-tr-[1rem] bg-white shadow-[0_18px_40px_-30px_rgb(29_57_60/0.45)] ring-1 ring-nordic/10 transition-[transform,box-shadow] duration-500 ease-calm hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(29_57_60/0.6)] focus-visible:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-keppel motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className="relative isolate flex min-h-[9.5rem] items-end overflow-hidden bg-nordic px-7 pb-6 pt-10">
+                  <svg viewBox="0 0 200 200" aria-hidden className="absolute -left-16 -top-24 -z-10 h-64 w-64 fill-none stroke-cream/[0.07]">
+                    <circle cx="100" cy="100" r="40" />
+                    <circle cx="100" cy="100" r="70" />
+                    <circle cx="100" cy="100" r="98" />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                    className="absolute -bottom-6 right-3 -z-10 h-36 w-36 fill-none stroke-keppel stroke-[0.9] opacity-55 transition-[transform,opacity] duration-700 ease-calm group-hover:-rotate-6 group-hover:scale-110 group-hover:opacity-90 group-focus-visible:opacity-90 motion-reduce:transition-none"
+                    dangerouslySetInnerHTML={{ __html: TREATMENT_ICONS[c.icon] }}
+                  />
+                  <h2 className="max-w-[75%] font-heading text-[clamp(1.6rem,2.2vw,1.95rem)] font-medium leading-[1.1] tracking-[-0.01em] text-cream">{c.title}</h2>
+                </div>
+
+                <div className="flex flex-1 flex-col px-7 pb-6 pt-6">
+                  <p className="text-[1rem] text-ink/80">
+                    <Rich text={c.text} />
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-nordic/10 pt-5">
+                    {c.chips.map((chip) => (
+                      <li key={chip} className="flex items-start gap-3 text-[0.93rem] leading-snug text-nordic">
+                        <svg viewBox="0 0 12 16" aria-hidden className="mt-[0.2em] h-3 w-2.5 shrink-0 fill-keppel">
+                          <path d="M6 0C4.2 3.6 0 7.2 0 10.2a6 6 0 0 0 12 0C12 7.2 7.8 3.6 6 0Z" />
+                        </svg>
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto flex items-center justify-between gap-4 pt-7 font-bold text-nordic">
+                    {c.more.replace(/\s*→$/, "")}
+                    <span
+                      aria-hidden
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-pill border border-nordic/20 transition-[background-color,border-color,transform] duration-500 ease-calm group-hover:translate-x-1 group-hover:border-keppel group-hover:bg-keppel group-focus-visible:border-keppel group-focus-visible:bg-keppel motion-reduce:transition-none"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.8]" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+              </Link>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      <section id="conditions" aria-labelledby="conditions-heading" className="on-dark scroll-mt-32 bg-nordic text-cream">
-        <div className="mx-auto max-w-[88rem] px-5 py-20 sm:px-8 md:py-24">
-          <div className="grid gap-6 md:grid-cols-12">
-            <h2 id="conditions-heading" className="text-[clamp(1.8rem,3vw,2.4rem)] text-cream md:col-span-6">
-              {c.conditions.heading}
-            </h2>
-            <p className="self-end text-cream/75 md:col-span-5 md:col-start-8">{c.conditions.body}</p>
-          </div>
-          <ul className="mt-12 border-t border-cream/15">
-            {conditions.map((c) => (
-              <li key={c._id} className="border-b border-cream/15">
-                <Link href={`/treatments/conditions/${c.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:gap-8">
-                  <span className="font-heading text-[clamp(1.75rem,2.76vw,2.3rem)] leading-tight text-cream transition-colors group-hover:text-keppel md:col-span-5">
-                    {c.name}
-                  </span>
-                  <span className="line-clamp-3 text-cream/70 md:col-span-6 md:col-start-7">{c.summary}</span>
-                </Link>
-              </li>
+      <section id="how" className={`scroll-mt-40 bg-[linear-gradient(transparent,color-mix(in_oklab,var(--color-keppel)_15%,var(--color-cream)))] ${BAND}`}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={how.eyebrow} heading={how.heading} intro={how.intro} />
+          <div className="mb-[22px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+            {how.people.map((p) => (
+              <div key={p.title} className="flex flex-col gap-2.5 rounded-[24px] border border-nordic/12 bg-white p-[26px]">
+                <Dot icon={p.icon} size="lg" />
+                <h3 className="font-heading text-[21px] font-medium leading-[1.2] text-nordic">{p.title}</h3>
+                <p className="text-[0.97rem] text-ink/75">
+                  <Rich text={p.text} />
+                </p>
+              </div>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="therapies" aria-labelledby="therapies-heading" className="mx-auto max-w-[88rem] scroll-mt-32 px-5 py-20 sm:px-8 md:py-24">
-        <h2 id="therapies-heading" className="text-[clamp(1.8rem,3vw,2.4rem)]">{c.therapies.heading}</h2>
-        <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h3 className="text-[1.7rem]">Panchakarma</h3>
-            <p className="mt-2 max-w-md text-ink/75">{c.therapies.panchakarmaBody}</p>
-            <ul className="mt-8">
-              {panchakarma.map((t) => (
-                <li key={t._id}>
-                  <Link href={`/treatments/therapies/${t.slug}`} className="group flex items-baseline gap-3 py-3">
-                    <span className="font-heading text-[1.5rem] text-nordic transition-colors group-hover:text-keppel">{t.name}</span>
-                    <span aria-hidden className="mb-1.5 flex-1 border-b border-dotted border-nordic/35" />
-                    <span className="max-w-[45%] text-right text-[0.88rem] text-ink/60">{t.summary.split(",")[0].split(".")[0]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-          <div>
-            <h3 className="text-[1.7rem]">Individual therapies</h3>
-            <p className="mt-2 max-w-md text-ink/75">{c.therapies.individualBody}</p>
-            <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
-              {individual.map((t) => (
-                <li key={t._id} className="border-t border-nordic/15">
-                  <Link href={`/treatments/therapies/${t.slug}`} className="group block py-4">
-                    <span className="block font-heading text-[1.35rem] text-nordic transition-colors group-hover:text-keppel">{t.name}</span>
-                    <span className="mt-1 block text-[0.92rem] text-ink/70">{t.summary}</span>
-                  </Link>
+          <div className="rounded-[28px] border border-nordic/12 bg-white p-[clamp(24px,4vw,44px)]">
+            <ol className="relative grid gap-[22px] sm:grid-cols-2 lg:grid-cols-4">
+              <span aria-hidden className="absolute inset-x-1.5 top-1.5 hidden border-t-2 border-dotted border-keppel/60 lg:block" />
+              {how.steps.map((s) => (
+                <li key={s.step} className="relative pt-[30px]">
+                  <span aria-hidden className="absolute left-0 top-0 h-[13px] w-[13px] rounded-pill bg-keppel" />
+                  <p className="text-[0.82rem] font-bold text-keppel">{s.step}</p>
+                  <h3 className="mb-2 mt-1 font-heading text-[19px] font-medium leading-[1.2] text-nordic">{s.title}</h3>
+                  <p className="text-[0.94rem] text-ink/75">
+                    <Rich text={s.text} />
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <p className="mt-[26px] border-t border-nordic/12 pt-[18px] text-[0.94rem] italic text-ink/75">
+              <Rich text={how.root} />
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden border-t border-nordic/10 bg-keppel/10">
-        <OrnamentPattern opacity={0.06} className="-z-10" />
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-2xl text-[0.9rem] text-ink/65">{MEDICAL_DISCLAIMER}</p>
-          <PrimaryLink href="/talk-to-the-physician" className="shrink-0 self-start">
-            Talk to the Physician
-          </PrimaryLink>
-        </div>
-      </section>
+      <FinalBand />
     </>
   );
 }
